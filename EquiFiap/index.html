@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Equi.Planeje.Equilibre</title>
+
+  <!-- Tailwind CSS (Play CDN). O professor pode abrir este arquivo diretamente no navegador. -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen bg-slate-100 font-sans text-slate-800">
+  <div class="min-h-screen lg:flex">
+
+    <!-- MENU LATERAL -->
+    <aside class="sidebar flex w-full flex-col justify-between px-5 py-6 text-white lg:fixed lg:inset-y-0 lg:w-60">
+      <div>
+        <a href="#" class="mb-10 flex items-center gap-3">
+          <span class="text-5xl tracking-tight font-bold">equi</span>
+          <span class="mt-2 text-[10px] leading-3 tracking-widest text-slate-300">PLANEJE.<br>EQUILIBRE.</span>
+        </a>
+
+        <nav aria-label="Navegação principal" class="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-1">
+          <a href="#" class="menu-item"><span class="menu-number">01</span> Visão geral</a>
+          <a href="#" class="menu-item"><span class="menu-number">02</span> Perfil de renda</a>
+          <a href="#" class="menu-item"><span class="menu-number">03</span> Despesas fixas</a>
+          <a href="#" class="menu-item"><span class="menu-number">04</span> Alertas</a>
+          <a href="#" class="menu-item"><span class="menu-number">05</span> Distribuição</a>
+          <a href="#" class="menu-item menu-item-active"><span class="menu-number">06</span>Meta</a>
+        </nav>
+      </div>
+
+      <div class="mt-7">
+        <div class="next-step rounded-xl px-4 py-4">
+          <p class="text-xs text-slate-300">Seu próximo passo</p>
+          <p class="mt-1 text-sm font-bold">Planejar o futuro</p>
+        </div>
+        <p class="mt-6 text-center text-[10px] text-slate-400 lg:text-left">Finanças com propósito.</p>
+      </div>
+    </aside>
+
+    <!-- ÁREA PRINCIPAL -->
+    <main class="w-full px-4 py-5 sm:px-7 lg:ml-60 lg:px-8 lg:py-7">
+      <!-- Cabeçalho -->
+<header class="mb-7 flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
+  
+  <!-- Lado Esquerdo: Mensagem de Boas-vindas -->
+  <div>
+    <p class="text-xs font-medium text-slate-500">Bem-vindo de volta, Felipe 👋</p>
+    <h2 class="text-[20px] font-semibold text-slate-800">Meu planejamento</h2>
+  </div>
+
+  <!-- Lado Direito: Sino de Notificação + Perfil (Foto e Nome) -->
+  <div class="flex items-center gap-4">
+    
+    <!-- Botão do Sino de Notificações -->
+    <button type="button" aria-label="Notificações" class="relative rounded-full bg-white p-2 text-slate-600 shadow-sm ring-1 ring-slate-200 transition hover:bg-slate-50 hover:text-teal-700">
+      <!-- Ícone SVG de Sino -->
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+      </svg>
+      <!-- Bolinha indicadora de nova notificação -->
+      <span class="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-teal-500 ring-2 ring-white"></span>
+    </button>
+
+    <!-- Divisor vertical sutil -->
+    <div class="h-6 w-px bg-slate-200"></div>
+
+    <!-- Área do Usuário (Foto clicável + Nome) -->
+    <label for="upload-avatar" class="flex cursor-pointer items-center gap-2.5 rounded-full py-1 pr-3 pl-1 transition hover:bg-slate-200/60" title="Clique para alterar a foto">
+      <img 
+        id="avatar-preview" 
+        src="https://ui-avatars.com/api/?name=Felipe+Fagundes&background=0f766e&color=fff" 
+        alt="Foto do usuário" 
+        class="h-9 w-9 rounded-full object-cover ring-2 ring-teal-700/20"
+      />
+      <div class="hidden text-left sm:block">
+        <p class="text-xs font-semibold text-slate-700 leading-tight">Felipe Fagundes</p>
+        <p class="text-[11px] text-slate-500">Minha conta</p>
+      </div>
+      <!-- Input oculto para selecionar a foto do computador -->
+      <input type="file" id="upload-avatar" accept="image/*" class="hidden" />
+    </label>
+
+  </div>
+</header>
+
+
+      <section class="mb-6">
+        <h1 class="text-3xl font-bold tracking-tight text-slate-800 sm:text-4xl">Sua próxima conquista</h1>
+        <p class="mt-2 text-sm text-slate-500">Acompanhe sua meta e registre os valores destinados a ela.</p>
+      </section>
+
+      <!-- Conteúdo: objetivo à esquerda e cartões à direita -->
+      <section class="grid grid-cols-1 gap-5 xl:grid-cols-2">
+
+        <!-- Cartão principal do objetivo -->
+        <article class="goal-panel flex min-h-[430px] flex-col justify-between rounded-2xl p-6 text-white sm:p-8">
+          <div>
+            <p class="text-[10px] font-semibold uppercase tracking-widest text-slate-300">OBJETIVO FINANCEIRO</p>
+            <h2 class="mt-3 text-2xl font-bold sm:text-3xl">Viagem em família</h2>
+
+            <!-- Gráfico decorativo, sem JavaScript -->
+            <div class="my-8 h-28 w-full max-w-sm" aria-hidden="true">
+              <svg viewBox="0 0 340 115" class="h-full w-full" role="img">
+                <path d="M8 91 L82 18 L145 70 L222 12 L330 82" fill="none" stroke="#75bdb1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M8 105 H330" fill="none" stroke="#75bdb1" stroke-width="2" opacity=".8"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="space-y-5 border-t border-white/20 pt-5 sm:border-0 sm:pt-0">
+            <!--bloco principal: Meta total em destaque-->
+            <div>
+              <p class="text-[11px] font-medium uppercase tracking-wider text-slate-300">META TOTAL</p>
+              <p class="mt-1 text-3xl sm:text-4xl font-bold tracking-tight text-white">R$12.000,00</p>
+            </div>
+            <!--Bloco segundário-->
+            <div class="grid grid-cols-2 gap-4 border-t border-white/10 pt-4">
+            <div>
+              <p class="text-xs text-slate-300">Prazo desejado</p>
+              <p class="mt-1 text-sm font-semibold text-white">Setembro de 2027</p>
+            </div>
+            <div>
+              <p class="text-xs text-slate-300">Planejado por mês</p>
+              <p class="mt-1 text-sm font-semibold text-white">R$ 400,00</p>
+            </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Cartões da coluna direita -->
+        <div class="flex flex-col gap-5">
+
+          <!-- Progresso da meta -->
+          <article class="rounded-2xl bg-white p-6 shadow-sm">
+            <div class="mb-5 flex items-center justify-between gap-3">
+              <h2 class="text-lg font-bold text-slate-800">Progresso da meta</h2>
+              <span class="text-2xl font-bold text-teal-700">20%</span>
+            </div>
+            <div class="progress-track h-2.5 w-full overflow-hidden rounded-full">
+              <div class="progress-value h-full w-1/5 rounded-full"></div>
+            </div>
+            <div class="mt-5 grid grid-cols-2 gap-4">
+              <div>
+                <p class="text-[9px] font-semibold uppercase tracking-wider text-slate-400">JÁ DESTINADO</p>
+                <p class="mt-1 text-xl font-bold text-teal-700">R$ 2.400,00</p>
+              </div>
+              <div class="text-right">
+                <p class="text-[9px] font-semibold uppercase tracking-wider text-slate-400">FALTA ALCANÇAR</p>
+                <p class="mt-1 text-xl font-bold text-slate-800">R$ 9.600,00</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Registro de contribuição -->
+          <article class="rounded-2xl bg-white p-6 shadow-sm">
+            <h2 class="mb-5 text-lg font-bold text-slate-800">Registrar contribuição</h2>
+            <form class="grid grid-cols-1 items-end gap-3 sm:grid-cols-[1fr_1fr_auto]" action="#" method="get">
+              <label class="block">
+                <span class="mb-2 block text-xs font-semibold text-slate-500">Valor</span>
+                <input class="form-field w-full" type="text" inputmode="decimal" value="R$ 400,00" aria-label="Valor">
+              </label>
+              <label class="block">
+                <span class="mb-2 block text-xs font-semibold text-slate-500">Data</span>
+                <input class="form-field w-full" type="text" placeholder="dd/mm/aaaa" aria-label="Data">
+              </label>
+              <button class="register-button rounded-lg px-5 py-3 text-sm font-semibold text-white" type="button">Registrar</button>
+            </form>
+          </article>
+
+          <!-- Histórico -->
+          <article class="rounded-2xl bg-white p-6 shadow-sm">
+            <h2 class="mb-4 text-lg font-bold text-slate-800">Histórico de contribuições</h2>
+            <div class="space-y-3">
+              <div class="history-row grid grid-cols-[100px_1fr_auto] items-center gap-2">
+                <span class="text-xs text-slate-500">12/09/2026</span>
+                <span class="text-xs text-slate-600">Contribuição mensal</span>
+                <strong class="text-xs text-teal-700">R$ 400,00</strong>
+              </div>
+              <div class="history-row grid grid-cols-[100px_1fr_auto] items-center gap-2">
+                <span class="text-xs text-slate-500">12/08/2026</span>
+                <span class="text-xs text-slate-600">Contribuição mensal</span>
+                <strong class="text-xs text-teal-700">R$ 400,00</strong>
+              </div>
+              <div class="history-row grid grid-cols-[100px_1fr_auto] items-center gap-2">
+                <span class="text-xs text-slate-500">12/07/2026</span>
+                <span class="text-xs text-slate-600">Contribuição mensal</span>
+                <strong class="text-xs text-teal-700">R$ 400,00</strong>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <footer class="mt-7 border-t border-slate-200 pt-4 text-center text-[12px] text-slate-400">
+        equi | Planejamento e equilíbrio financeiro
+      </footer>
+    </main>
+  </div>
+</body>
+</html>
